@@ -1,0 +1,6 @@
+{
+  "name": "CipherCam",
+  "description": "Official product information portal for CipherCam, an upcoming Android-only end-to-end encrypted calling, rooms, and ephemeral chat application created by Sudheesh from Ezhuthachan, Kerala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

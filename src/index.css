@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #f1f5f9;
+    background-color: #06080d;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes prism-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes radar-snap {
+  0% {
+    transform: scale(1.28) rotate(-28deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.97) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes haptic-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.045);
+  }
+  75% {
+    transform: scale(0.99);
+  }
+}
+
+@keyframes waveform-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-prism-sweep {
+  animation: prism-sweep 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
+  will-change: transform, opacity;
+}
+
+.animate-radar-snap {
+  animation: radar-snap 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-haptic-pulse {
+  animation: haptic-pulse 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.65s 1;
+  will-change: transform;
+}
+
+.animate-waveform {
+  transform-origin: bottom center;
+  animation: waveform-bar 0.95s ease-in-out infinite;
+  will-change: transform;
+}
+
+.perspective-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(680px) rotateX(58deg) translateY(-12%);
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
