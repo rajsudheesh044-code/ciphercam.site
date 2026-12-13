@@ -10,11 +10,11 @@ import {
   Languages,
   Mail,
   PhoneCall,
-  Shield,
   ShieldCheck,
   Smartphone,
   Users,
 } from 'lucide-react';
+import { AboutModal } from './components/AboutModal';
 import { BootSequence } from './components/BootSequence';
 import { EmailContactModal } from './components/EmailContactModal';
 import { HudPreviewShowcase, type HudPreviewMode } from './components/HudPreviewShowcase';
@@ -30,7 +30,6 @@ import {
 } from './data/ciphercamData';
 
 const HERO_IMAGE_SRC = './src/assets/images/ciphercam_hero_android_1797091469050.jpg';
-const KERALA_STUDIO_IMAGE_SRC = './src/assets/images/ezhuthachan_kerala_studio_1797091468694.jpg';
 
 export default function App() {
   const [bootComplete, setBootComplete] = useState(false);
@@ -38,11 +37,11 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<FeatureCategory>('all');
   const [expandedFeatureIds, setExpandedFeatureIds] = useState<Record<string, boolean>>({});
   const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [inlineEmailRevealed, setInlineEmailRevealed] = useState(false);
   const [inlineCopied, setInlineCopied] = useState(false);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [studioImgFailed, setStudioImgFailed] = useState(false);
 
   const filteredFeatures =
     selectedCategory === 'all'
@@ -115,12 +114,13 @@ export default function App() {
             >
               Features
             </a>
-            <a
-              href="#creator"
+            <button
+              type="button"
+              onClick={() => setAboutModalOpen(true)}
               className="transition-colors duration-150 hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
             >
-              Creator
-            </a>
+              About
+            </button>
           </nav>
 
           <div className="flex items-center shrink-0">
@@ -138,7 +138,6 @@ export default function App() {
       <main>
         {/* Command Hub Hero */}
         <section id="overview" className="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-20">
-          {/* Subtle Top Ambient Radial Accent */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(34,211,238,0.09)_0%,rgba(16,185,129,0.04)_45%,transparent_75%)]"
@@ -151,9 +150,9 @@ export default function App() {
                   <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
                     <span>Android Phones Only</span>
                     <span aria-hidden="true">·</span>
-                    <span>Coming Soon</span>
+                    <span>13+ Languages</span>
                     <span aria-hidden="true">·</span>
-                    <span>Official App Information</span>
+                    <span>Coming Soon</span>
                   </div>
 
                   {/* Live HUD Telemetry Badges */}
@@ -177,7 +176,7 @@ export default function App() {
                   </h1>
 
                   <p className="mt-5 max-w-xl text-base leading-relaxed tracking-[0.01em] text-slate-300 md:text-[17px]">
-                    CipherCam is an upcoming Android-only communication app created by Sudheesh Raj from Ezhuthachan, Kerala. Explore the complete technical dossier and visual HUD preview of every capability below.
+                    CipherCam is an upcoming Android-only communication app supporting 13+ languages with real-time voice translation, live captions, DTLS-SRTP encrypted calls, and ephemeral messaging.
                   </p>
                 </div>
 
@@ -277,7 +276,7 @@ export default function App() {
                     </div>
                     <h2 className="mt-4 text-xl font-semibold text-white">Encrypted Calls</h2>
                     <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                      End-to-End Encrypted WebRTC voice and video calls secured with DTLS-SRTP, Call Voice Translation, and Perfect Forward Secrecy.
+                      End-to-End Encrypted WebRTC voice and video calls secured with DTLS-SRTP, 13+ language translation, and Perfect Forward Secrecy.
                     </p>
                   </div>
                   <button
@@ -304,7 +303,7 @@ export default function App() {
                       Own-Language Chat
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                      Chat in your preferred language with auto-deleting messages backed by X25519 ECDH key exchange and AES-GCM encryption.
+                      Chat across 13+ supported languages with auto-deleting messages backed by X25519 ECDH key exchange and AES-GCM encryption.
                     </p>
                   </div>
                   <button
@@ -351,7 +350,7 @@ export default function App() {
                 Interactive visual preview of CipherCam&apos;s Android interface.
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-300">
-                Inspect how CipherCam renders group rooms, voice translation, live captions, auto-deleting ephemeral messages, 60-digit safety verification, and enforcement warnings on Android.
+                Inspect how CipherCam renders group rooms, voice translation and live captions across 13+ languages, auto-deleting ephemeral messages, 60-digit safety verification, and enforcement warnings on Android.
               </p>
             </div>
 
@@ -377,7 +376,7 @@ export default function App() {
                   All eleven CipherCam features documented in full.
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-slate-300">
-                  Filter by capability group or expand any card to inspect the underlying protocol and Android enforcement behavior.
+                  Filter by capability group or expand any card to inspect the underlying protocol, 13+ language capabilities, and Android enforcement behavior.
                 </p>
               </div>
 
@@ -469,106 +468,23 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 03: Creator & Origin */}
-        <section
-          id="creator"
-          className="border-t border-slate-800/80 bg-[#080B12] py-16 md:py-24"
-        >
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
-              <div className="lg:col-span-5">
-                <div className="h-full min-h-[280px] overflow-hidden rounded-2xl border border-slate-800 bg-[#0C111B]">
-                  {!studioImgFailed ? (
-                    <img
-                      src={KERALA_STUDIO_IMAGE_SRC}
-                      alt="Creator workspace overlooking misty green hills in Ezhuthachan, Kerala"
-                      referrerPolicy="no-referrer"
-                      onError={() => setStudioImgFailed(true)}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full min-h-[280px] flex-col items-center justify-center bg-[#0C111B] p-8 text-center">
-                      <Shield className="h-10 w-10 text-cyan-300" aria-hidden="true" />
-                      <p className="mt-3 font-display text-lg font-semibold text-white">
-                        Ezhuthachan, Kerala
-                      </p>
-                      <p className="mt-1 text-sm text-slate-400">
-                        Home of CipherCam creator Sudheesh Raj
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0C111B] p-8 lg:col-span-7">
-                <div>
-                  <p className="font-mono text-xs font-medium text-amber-300">
-                    03. CREATOR &amp; ORIGIN
-                  </p>
-                  <h2 className="mt-2 text-3xl font-bold tracking-tight text-white text-balance">
-                    Created by Sudheesh Raj in Ezhuthachan, Kerala.
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed text-slate-300">
-                    CipherCam is independently designed and administered by{' '}
-                    <strong className="font-semibold text-white">Sudheesh Raj</strong>, whose home place is{' '}
-                    <strong className="font-semibold text-white">Ezhuthachan, Kerala</strong>. While{' '}
-                    <strong className="font-semibold text-white">CipherCam</strong> is the official name of the upcoming Android communication application, this informational website links the creator&apos;s work in Ezhuthachan, Kerala directly to CipherCam.
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                    This site exists strictly to store and display official product details for CipherCam. It intentionally excludes social media feeds, live user chat, live video calling, shopping, payments, or multi-administrator portals.
-                  </p>
-                </div>
-
-                <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-800 pt-6 sm:grid-cols-2">
-                  <div>
-                    <dt className="text-xs font-medium text-slate-400">Application Name</dt>
-                    <dd className="mt-1 text-sm font-semibold text-white">
-                      {CREATOR_INFO.appName}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-slate-400">
-                      Creator &amp; Sole Administrator
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-white">
-                      {CREATOR_INFO.creatorName}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-slate-400">Creator Location</dt>
-                    <dd className="mt-1 text-sm font-semibold text-white">
-                      {CREATOR_INFO.originPlace}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-slate-400">Target Availability</dt>
-                    <dd className="mt-1 text-sm font-semibold text-white">
-                      {CREATOR_INFO.platformNote}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 04: Official Email Contact */}
+        {/* Section 03: Official Email Contact */}
         <section
           id="contact"
-          className="border-t border-slate-800/80 bg-[#06080D] py-16 md:py-20"
+          className="border-t border-slate-800/80 bg-[#080B12] py-16 md:py-20"
         >
           <div className="mx-auto max-w-6xl px-6">
             <div className="rounded-2xl border border-cyan-400/25 bg-[#0C111B] p-8 md:p-10">
               <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-xl">
                   <p className="font-mono text-xs font-medium text-cyan-300">
-                    04. OFFICIAL ADMINISTRATOR CONTACT
+                    03. OFFICIAL CONTACT
                   </p>
                   <h2 className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">
                     Direct Email Contact for CipherCam
                   </h2>
                   <p className="mt-3 text-base leading-relaxed text-slate-300">
-                    CipherCam is coming soon exclusively for Android phones. Click Email Contact to display the official administrator address.
+                    CipherCam is coming soon exclusively for Android phones. Click Show Email Contact to view the official contact address.
                   </p>
                 </div>
 
@@ -625,7 +541,7 @@ export default function App() {
           <div>
             <p className="font-display text-base font-bold text-white">CipherCam</p>
             <p className="mt-1 text-xs text-slate-400">
-              Android App Information · Coming Soon · Created by Sudheesh Raj, Ezhuthachan, Kerala
+              Android Only · 13+ Languages · Founder: Sudheesh Raj
             </p>
           </div>
 
@@ -639,9 +555,13 @@ export default function App() {
             <a href="#features" className="hover:text-white whitespace-nowrap shrink-0">
               Features
             </a>
-            <a href="#creator" className="hover:text-white whitespace-nowrap shrink-0">
-              Creator
-            </a>
+            <button
+              type="button"
+              onClick={() => setAboutModalOpen(true)}
+              className="hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+            >
+              About
+            </button>
             {CREATOR_INFO.privacyPolicyUrl ? (
               <a
                 href={CREATOR_INFO.privacyPolicyUrl}
@@ -674,6 +594,11 @@ export default function App() {
       <EmailContactModal
         isOpen={contactModalOpen}
         onClose={() => setContactModalOpen(false)}
+      />
+
+      <AboutModal
+        isOpen={aboutModalOpen}
+        onClose={() => setAboutModalOpen(false)}
       />
 
       <PrivacyPolicyModal

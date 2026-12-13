@@ -48,7 +48,7 @@ export function EmailContactModal({ isOpen, onClose }: EmailContactModalProps) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-xs text-cyan-300">
-              OFFICIAL CONTACT · {CREATOR_INFO.creatorName.toUpperCase()}
+              OFFICIAL CONTACT · CIPHERCAM
             </p>
             <h3
               id="email-contact-modal-title"
@@ -68,7 +68,7 @@ export function EmailContactModal({ isOpen, onClose }: EmailContactModalProps) {
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-slate-300">
-          For inquiries about the upcoming CipherCam Android release, contact the creator and administrator directly at:
+          For inquiries about the upcoming CipherCam Android release, send an email directly to:
         </p>
 
         <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-slate-700/80 bg-[#06080D] px-4 py-3">

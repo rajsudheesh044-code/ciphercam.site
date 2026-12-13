@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { MapPin, Shield, User } from 'lucide-react';
+import { MapPin, Shield } from 'lucide-react';
 
 interface BootSequenceProps {
   onComplete: () => void;
 }
 
 export function BootSequence({ onComplete }: BootSequenceProps) {
-  const [stage, setStage] = useState<1 | 2 | 3>(1);
+  const [showOrigin, setShowOrigin] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
@@ -19,14 +19,12 @@ export function BootSequence({ onComplete }: BootSequenceProps) {
       return;
     }
 
-    const stage2Timer = window.setTimeout(() => setStage(2), 750);
-    const stage3Timer = window.setTimeout(() => setStage(3), 1500);
-    const fadeTimer = window.setTimeout(() => setExiting(true), 2450);
-    const doneTimer = window.setTimeout(() => onComplete(), 2800);
+    const originTimer = window.setTimeout(() => setShowOrigin(true), 650);
+    const fadeTimer = window.setTimeout(() => setExiting(true), 1950);
+    const doneTimer = window.setTimeout(() => onComplete(), 2300);
 
     return () => {
-      window.clearTimeout(stage2Timer);
-      window.clearTimeout(stage3Timer);
+      window.clearTimeout(originTimer);
       window.clearTimeout(fadeTimer);
       window.clearTimeout(doneTimer);
     };
@@ -119,31 +117,17 @@ export function BootSequence({ onComplete }: BootSequenceProps) {
           CipherCam
         </h1>
 
-        {/* Step 2: Sudheesh Raj */}
+        {/* Step 2: Origin from Ezhuthachan, Kerala */}
         <div
-          className={`mt-5 flex items-center gap-2 rounded-lg border border-cyan-400/30 bg-[#0C111B]/90 px-4 py-2 transition-all duration-300 ${
-            stage >= 2
-              ? 'translate-y-0 opacity-100'
-              : 'pointer-events-none translate-y-2 opacity-0'
-          }`}
-        >
-          <User className="h-4 w-4 text-cyan-300" aria-hidden="true" />
-          <span className="font-display text-base font-semibold tracking-wide text-cyan-200">
-            Sudheesh Raj
-          </span>
-        </div>
-
-        {/* Step 3: From Ezhuthachan, Kerala */}
-        <div
-          className={`mt-3 flex items-center gap-2 rounded-lg border border-emerald-400/30 bg-[#0C111B]/90 px-4 py-2 transition-all duration-300 ${
-            stage >= 3
+          className={`mt-4 flex items-center gap-2 rounded-lg border border-emerald-400/30 bg-[#0C111B]/90 px-4 py-2 transition-all duration-300 ${
+            showOrigin
               ? 'translate-y-0 opacity-100'
               : 'pointer-events-none translate-y-2 opacity-0'
           }`}
         >
           <MapPin className="h-4 w-4 text-emerald-300" aria-hidden="true" />
           <span className="font-mono text-xs font-medium tracking-wider text-emerald-200">
-            FROM EZHUTHACHAN, KERALA
+            ORIGIN · FROM EZHUTHACHAN, KERALA
           </span>
         </div>
 
@@ -152,7 +136,7 @@ export function BootSequence({ onComplete }: BootSequenceProps) {
           onClick={handleSkip}
           className="mt-8 rounded-lg border border-slate-700/80 bg-slate-900/80 px-4 py-2 text-xs font-medium text-slate-300 transition-colors duration-150 hover:border-cyan-400/50 hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
         >
-          Enter CipherCam Details
+          Enter CipherCam
         </button>
       </div>
     </div>

@@ -172,7 +172,7 @@ export function HudPreviewShowcase({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 text-xs font-medium text-cyan-200">
                     <Languages className="h-3.5 w-3.5" aria-hidden="true" />
-                    Voice Translation Ready
+                    Voice Translation (13+ Languages)
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-xs font-medium text-emerald-200">
                     <Captions className="h-3.5 w-3.5" aria-hidden="true" />
@@ -345,7 +345,7 @@ export function HudPreviewShowcase({
                     </p>
                     <p className="mt-2 text-sm font-medium text-white">
                       {translationEnabled
-                        ? 'Call Voice Translation Active (Malayalam → English)'
+                        ? 'Call Voice Translation Active · 13+ Languages'
                         : 'Original Audio Stream (Translation Paused)'}
                     </p>
                   </div>
@@ -405,7 +405,7 @@ export function HudPreviewShowcase({
               <div className="rounded-xl border border-slate-800 bg-[#080C14] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <span className="font-mono text-xs text-slate-400">
-                    Own-Language Chat · Auto-Delete Timer
+                    Own-Language Chat (13+ Languages) · Auto-Delete Timer
                   </span>
 
                   <button

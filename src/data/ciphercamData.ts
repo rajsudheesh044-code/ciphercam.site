@@ -55,10 +55,10 @@ export const CIPHERCAM_FEATURES: CipherCamFeature[] = [
     name: 'Call Voice Translation',
     category: 'language-captions',
     categoryLabel: 'Language & Captions',
-    summary: 'Real-time voice translation during calls.',
+    summary: 'Real-time voice translation across 13+ languages during calls.',
     technicalDetail:
-      'Spoken audio during active voice and video calls is translated in real time so participants speaking different languages can communicate clearly across Android devices.',
-    mechanism: 'Real-time spoken voice translation pipeline',
+      'Spoken audio during active voice and video calls is translated in real time across 13+ supported languages so participants speaking different languages can communicate clearly across Android devices.',
+    mechanism: '13+ languages · Real-time voice translation',
   },
   {
     id: 'live-captions',
@@ -66,10 +66,10 @@ export const CIPHERCAM_FEATURES: CipherCamFeature[] = [
     name: 'Live Captions (CC)',
     category: 'language-captions',
     categoryLabel: 'Language & Captions',
-    summary: 'Real-time closed captions for calls and audio.',
+    summary: 'Real-time closed captions across 13+ languages for calls and audio.',
     technicalDetail:
-      'Live on-screen closed captioning transcribes spoken dialogue during active calls and audio streams for clarity in quiet environments and accessibility.',
-    mechanism: 'Synchronized live audio closed captions',
+      'Live on-screen closed captioning transcribes spoken dialogue across 13+ languages during active calls and audio streams for clarity in quiet environments and accessibility.',
+    mechanism: '13+ languages · Live audio closed captions',
   },
   {
     id: 'own-language-chat',
@@ -77,10 +77,10 @@ export const CIPHERCAM_FEATURES: CipherCamFeature[] = [
     name: 'Own-Language Chat',
     category: 'language-captions',
     categoryLabel: 'Language & Captions',
-    summary: 'Ability to chat in your own preferred language.',
+    summary: 'Ability to chat in your own preferred language across 13+ supported languages.',
     technicalDetail:
-      'Each participant can write and read text messages in their chosen native language while keeping the conversation thread synchronized across room members.',
-    mechanism: 'Per-participant preferred language rendering',
+      'Each participant can write and read text messages in their chosen native language (13+ languages supported) while keeping the conversation thread synchronized across room members.',
+    mechanism: '13+ languages · Preferred language rendering',
   },
   {
     id: 'ephemeral-chat',
@@ -154,7 +154,7 @@ export const CIPHERCAM_FEATURES: CipherCamFeature[] = [
 
 export const PLATFORM_SPECS = [
   { label: 'Target Platform', value: 'Android Phones Only' },
-  { label: 'Release Status', value: 'Coming Soon' },
+  { label: 'Language Support', value: '13+ Languages' },
   { label: 'Media Transport', value: 'WebRTC · DTLS-SRTP' },
   { label: 'Message Cipher', value: 'X25519 · AES-GCM' },
 ];
@@ -162,7 +162,7 @@ export const PLATFORM_SPECS = [
 export const CREATOR_INFO = {
   appName: 'CipherCam',
   creatorName: 'Sudheesh Raj',
-  role: 'Creator & Sole Administrator',
+  role: 'Founder',
   originPlace: 'Ezhuthachan, Kerala, India',
   email: 'ciphercam1@gmail.com',
   platformNote: 'Android Smartphones Only (Coming Soon)',
