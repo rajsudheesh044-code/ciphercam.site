@@ -29,8 +29,8 @@ import {
   type FeatureCategory,
 } from './data/ciphercamData';
 
-const HERO_IMAGE_SRC = '/src/assets/images/ciphercam_hero_android_1797091469050.jpg';
-const KERALA_STUDIO_IMAGE_SRC = '/src/assets/images/ezhuthachan_kerala_studio_1797091468694.jpg';
+const HERO_IMAGE_SRC = './src/assets/images/ciphercam_hero_android_1797091469050.jpg';
+const KERALA_STUDIO_IMAGE_SRC = './src/assets/images/ezhuthachan_kerala_studio_1797091468694.jpg';
 
 export default function App() {
   const [bootComplete, setBootComplete] = useState(false);
